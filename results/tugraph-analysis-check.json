@@ -1,0 +1,120 @@
+{
+  "ranking_query": "MATCH (u:User) RETURN u.id AS id,u.pagerank AS score ORDER BY score DESC,id ASC LIMIT 10",
+  "ranking": [
+    [
+      32,
+      0.005995636302992184
+    ],
+    [
+      42,
+      0.005892977003846828
+    ],
+    [
+      638,
+      0.005386025940158006
+    ],
+    [
+      372,
+      0.005088441743585244
+    ],
+    [
+      400,
+      0.004540494587767657
+    ],
+    [
+      103,
+      0.004415598417661802
+    ],
+    [
+      598,
+      0.004386471850633051
+    ],
+    [
+      194,
+      0.004194064178505921
+    ],
+    [
+      249,
+      0.0038698061416138985
+    ],
+    [
+      713,
+      0.003867712920136218
+    ]
+  ],
+  "coverage_query": "MATCH (u:User) WHERE u.embedding IS NOT NULL AND u.embedding <> '' RETURN count(u) AS embedded",
+  "embedding_coverage": [
+    [
+      1899
+    ]
+  ],
+  "example_query": "MATCH (u:User {id:32}) RETURN u.embedding AS embedding",
+  "verified_embedding_dimensions": 32,
+  "neighbor_query": "MATCH (u:User {id:32})-[r:MESSAGED]->(v:User) RETURN v.id AS contact,r.count AS messages ORDER BY messages DESC,contact ASC LIMIT 5",
+  "outgoing_neighbors": [
+    [
+      8,
+      12
+    ],
+    [
+      105,
+      11
+    ],
+    [
+      1260,
+      11
+    ],
+    [
+      799,
+      10
+    ],
+    [
+      1675,
+      10
+    ]
+  ],
+  "native_pagerank_query": "CALL algo.pagerank(124) YIELD node,pr RETURN node.id AS id,pr AS score ORDER BY score DESC,id ASC",
+  "native_pagerank_top": [
+    [
+      32,
+      0.003833796743749081
+    ],
+    [
+      42,
+      0.003768153186559404
+    ],
+    [
+      638,
+      0.0034439928752093164
+    ],
+    [
+      372,
+      0.0032537082647410803
+    ],
+    [
+      400,
+      0.0029033337724516137
+    ],
+    [
+      103,
+      0.0028234712677586444
+    ],
+    [
+      598,
+      0.0028048468338409153
+    ],
+    [
+      194,
+      0.0026818153706645886
+    ],
+    [
+      249,
+      0.002474474673879414
+    ],
+    [
+      713,
+      0.0024731362016450122
+    ]
+  ],
+  "native_pagerank_mass": 0.6394311821694629
+}

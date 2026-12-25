@@ -1,0 +1,52 @@
+{
+  "endpoint": "http://127.0.0.1:7072",
+  "graph": "college_msg",
+  "node_query": "MATCH (u:User) RETURN u.id AS id ORDER BY id",
+  "edge_query": "MATCH (a:User)-[r:MESSAGED]->(b:User) RETURN a.id AS src,b.id AS dst,r.count AS messages ORDER BY src,dst",
+  "totals_query": "MATCH (:User)-[r:MESSAGED]->(:User) RETURN count(r) AS edges,sum(r.count) AS messages",
+  "nodes": 1899,
+  "totals": [
+    [
+      20296,
+      59835
+    ]
+  ],
+  "first_edge_rows": [
+    [
+      1,
+      2,
+      1
+    ],
+    [
+      1,
+      3,
+      32
+    ],
+    [
+      1,
+      30,
+      4
+    ],
+    [
+      1,
+      32,
+      1
+    ],
+    [
+      1,
+      36,
+      12
+    ]
+  ],
+  "all_rows_match_import": true,
+  "vertex_schema": [
+    [
+      "{\"label\":\"User\",\"primary\":\"id\",\"properties\":[{\"index\":true,\"name\":\"id\",\"optional\":false,\"type\":\"INT32\",\"unique\":true},{\"index\":false,\"name\":\"pagerank\",\"optional\":true,\"type\":\"DOUBLE\"},{\"index\":false,\"name\":\"embedding\",\"optional\":true,\"type\":\"STRING\"}],\"type\":\"VERTEX\"}"
+    ]
+  ],
+  "edge_schema": [
+    [
+      "{\"constraints\":[[\"User\",\"User\"]],\"label\":\"MESSAGED\",\"properties\":[{\"index\":false,\"name\":\"count\",\"optional\":false,\"type\":\"INT32\"},{\"index\":false,\"name\":\"first_ts\",\"optional\":false,\"type\":\"INT64\"},{\"index\":false,\"name\":\"last_ts\",\"optional\":false,\"type\":\"INT64\"}],\"type\":\"EDGE\"}"
+    ]
+  ]
+}

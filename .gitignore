@@ -1,0 +1,7 @@
+.secrets/
+__pycache__/
+*.part
+.venv/
+/data/CollegeMsg.txt.gz
+/data/users.csv
+/data/messages.csv

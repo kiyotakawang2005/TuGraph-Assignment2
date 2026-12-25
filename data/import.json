@@ -1,0 +1,69 @@
+{
+  "schema": [
+    {
+      "label": "User",
+      "type": "VERTEX",
+      "primary": "id",
+      "properties": [
+        {
+          "name": "id",
+          "type": "INT32",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "label": "MESSAGED",
+      "type": "EDGE",
+      "constraints": [
+        [
+          "User",
+          "User"
+        ]
+      ],
+      "properties": [
+        {
+          "name": "count",
+          "type": "INT32",
+          "optional": false
+        },
+        {
+          "name": "first_ts",
+          "type": "INT64",
+          "optional": false
+        },
+        {
+          "name": "last_ts",
+          "type": "INT64",
+          "optional": false
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "/workspace/data/users.csv",
+      "format": "CSV",
+      "label": "User",
+      "header": 1,
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "path": "/workspace/data/messages.csv",
+      "format": "CSV",
+      "label": "MESSAGED",
+      "header": 1,
+      "SRC_ID": "User",
+      "DST_ID": "User",
+      "columns": [
+        "SRC_ID",
+        "DST_ID",
+        "count",
+        "first_ts",
+        "last_ts"
+      ]
+    }
+  ]
+}

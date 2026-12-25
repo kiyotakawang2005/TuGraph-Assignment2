@@ -1,0 +1,11 @@
+{
+  "source": "https://snap.stanford.edu/data/CollegeMsg.txt.gz",
+  "sha256": "50ae2d98ed3bad9ddb18dbd495a89e5e10cfb8f7e86932827db29fc41b41f9fa",
+  "nodes": 1899,
+  "pairs": 20296,
+  "events": 59835,
+  "self_loops": 0,
+  "first_utc": "2004-04-15T14:56:01+00:00",
+  "last_utc": "2004-10-26T07:52:22+00:00",
+  "elapsed_days": 193.7057986111111
+}
